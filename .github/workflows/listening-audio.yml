@@ -1,0 +1,28 @@
+name: Build German listening audio
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/listening-audio.yml'
+permissions:
+  contents: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Generate audio
+        run: |
+          mkdir -p audio
+          espeak-ng -v de -s 145 -w /tmp/test1.wav 'Guten Morgen, hier spricht Frau Keller aus der Personalabteilung. Die für Donnerstag geplante Teamsitzung muss leider verschoben werden, weil unser Abteilungsleiter kurzfristig zu einem Kundentermin fahren muss. Wir treffen uns stattdessen am Freitag um zehn Uhr im Raum drei. Bitte schicken Sie Ihre Vorschläge zur Verbesserung der Arbeitsabläufe bis Donnerstagmittag per E-Mail. Wer am Freitag im Homeoffice arbeitet, kann sich online zuschalten. Vielen Dank für Ihr Verständnis.'
+          ffmpeg -y -i /tmp/test1.wav -codec:a libmp3lame -b:a 64k audio/test1.mp3
+          espeak-ng -v de -s 145 -w /tmp/test2.wav 'Guten Tag, hier ist Herr Wagner vom Kundenservice. Ich rufe wegen Ihrer Bestellung an. Leider ist das gewünschte Gerät erst nächste Woche wieder verfügbar. Wir könnten Ihnen allerdings ein vergleichbares Modell bereits morgen liefern. Der Preis bleibt unverändert. Falls Sie lieber auf das ursprüngliche Gerät warten möchten, geben Sie uns bitte bis heute Nachmittag Bescheid. Dann reservieren wir Ihnen eines der Geräte aus der nächsten Lieferung. Sie erreichen mich bis sechzehn Uhr.'
+          ffmpeg -y -i /tmp/test2.wav -codec:a libmp3lame -b:a 64k audio/test2.mp3
+      - name: Commit recordings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || git commit -m "Add German listening recordings"
+          git push
