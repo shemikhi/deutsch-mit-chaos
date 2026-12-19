@@ -11,3 +11,11 @@
 #word-info strong{display:block;color:#084b2c;font-size:24px;line-height:1.3;margin-bottom:8px}
 #word-info p{margin:8px 0;color:#142f23}#word-info small{font-size:15px;color:#294a39}#word-info a{color:#064b9b;text-decoration:underline;font-weight:600}#word-info ul{padding-left:22px;margin:10px 0}#word-info li{margin:6px 0}#word-info .actions button{font-size:15px;min-height:44px}#word-info .secondary{background:white;color:#174b3e;border:1px solid #24744d}
 @media(max-width:600px){.reading-text{font-size:18px;line-height:1.85}#word-info{padding:14px;font-size:17px}#word-info strong{font-size:22px}}
+
+/* Black reading text and dictionary, with blue links */
+.reading-text,.reading-text .lookup-word,.reading-text .lookup-word:disabled{color:#111111!important}
+.reading-text .lookup-word{font-weight:500!important;text-decoration-color:#555!important}
+.reading-text .lookup-word:hover,.reading-text .lookup-word:focus-visible,.reading-text .lookup-word.word-selected{color:#000!important;background:#ffdf75!important}
+#word-info{background:#fff;color:#111;border-color:#333;border-left-color:#111}
+#word-info strong,#word-info p,#word-info small,#word-info li{color:#111!important}
+#word-info a{color:#0645ad!important}
