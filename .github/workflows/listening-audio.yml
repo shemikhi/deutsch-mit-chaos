@@ -25,4 +25,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add audio
           git diff --cached --quiet || git commit -m "Add German listening recordings"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
